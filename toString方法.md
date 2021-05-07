@@ -39,8 +39,9 @@ Object.prototype.toString.call(window);                        //[object Window]
 对于Number、String，Boolean，Array，RegExp、Date、Function原型上的toString方法，重写了Object.toString()方法。
 这些对象上的toString()方法都是把当前的数据类型转换为字符串的类型；
 ```
-// 注意，数字类型，不能直接用字面量去 .toString()  因为字面量数字的面 是连接整数和小数的， 应该通过变量的形式去使用toString()方法， 如下使用会直接报错  
-1.toString()  // Uncaught SyntaxError: Invalid or unexpected token
+// 注意，数字类型，不能直接用字面量去 .toString()  
+1.toString()  // Uncaught SyntaxError: Invalid or unexpected token  
+(1).toString() // "1"  js 解析器把 . 解析了 1.toString() 相当于 (1.)toString()报错了
 a = 1 
 a.toString() // "1"  
 
